@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dusa Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .products { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; padding:40px; max-width:1000px; margin:auto; }
+    .product { background:white; border-radius:10px; padding:15px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+    .product img { width:150px; border-radius:10px; }
+    .btn { display:inline-block; margin-top:10px; padding:10px 20px; background:#d63384; color:white; text-decoration:none; border-radius:6px; transition:0.3s; cursor:pointer; }
+    .btn:hover { background:#a61e66; }
+
+    .order-section { max-width:600px; margin:40px auto; padding:30px; background:white; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.1); }
+    .order-section h2 { text-align:center; margin-bottom:20px; color:#d63384; }
+    .order-section input, .order-section textarea { width:100%; padding:12px; margin-bottom:15px; border-radius:6px; border:1px solid #ccc; }
+    .order-section button { width:100%; padding:14px; background:#d63384; color:white; border:none; border-radius:6px; font-size:16px; cursor:pointer; transition:0.3s; }
+    .order-section button:hover { background:#a61e66; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+  <a href="shop.html"><i class="fa-solid fa-bag-shopping"></i> Shop</a>
+  <a href="about.html"><i class="fa-solid fa-circle-info"></i> About</a>
+  <a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact</a>
+</nav>
+
+<section class="products">
+  <div class="product">
+    <img src="pinck.webp" alt="Soft Pink Pajama">
+    <p>Soft Pink Pajama</p>
+    <p><strong>3500 DA</strong></p>
+    <button class="btn" onclick="selectProduct('Soft Pink Pajama - 3500 DA')">Order Now</button>
+  </div>
+  <div class="product">
+    <img src="gray.jpeg" alt="Cozy Gray Pajama">
+    <p>Cozy Gray Pajama</p>
+    <p><strong>3600 DA</strong></p>
+    <button class="btn" onclick="selectProduct('Cozy Gray Pajama - 3600 DA')">Order Now</button>
+  </div>
+  <div class="product">
+    <img src="whit.jpeg" alt="Elegant White Pajama">
+    <p>Elegant White Pajama</p>
+    <p><strong>3000 DA</strong></p>
+    <button class="btn" onclick="selectProduct('Elegant White Pajama - 3000 DA')">Order Now</button>
+  </div>
+</section>
+
+<section id="order" class="order-section">
+  <h2>Place Your Order</h2>
+  <form id="orderForm" method="POST" action="https://formspree.io/f/mwpnkebl">
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="tel" name="phone" placeholder="Phone Number" required>
+    <input type="text" name="address" placeholder="Address" required>
+
+    <select name="wilaya" required>
+  <option value="">-- اختر ولايتك --</option>
+  <option value="أدرار">أدرار</option>
+  <option value="الشلف">الشلف</option>
+  <option value="الأغواط">الأغواط</option>
+  <option value="أم البواقي">أم البواقي</option>
+  <option value="باتنة">باتنة</option>
+  <option value="بجاية">بجاية</option>
+  <option value="بسكرة">بسكرة</option>
+  <option value="بشار">بشار</option>
+  <option value="البليدة">البليدة</option>
+  <option value="البويرة">البويرة</option>
+  <option value="تمنراست">تمنراست</option>
+  <option value="تبسة">تبسة</option>
+  <option value="تلمسان">تلمسان</option>
+  <option value="تيارت">تيارت</option>
+  <option value="تيزي وزو">تيزي وزو</option>
+  <option value="الجزائر">الجزائر</option>
+  <option value="الجلفة">الجلفة</option>
+  <option value="جيجل">جيجل</option>
+  <option value="سطيف">سطيف</option>
+  <option value="سعيدة">سعيدة</option>
+  <option value="سكيكدة">سكيكدة</option>
+  <option value="سيدي بلعباس">سيدي بلعباس</option>
+  <option value="عنابة">عنابة</option>
+  <option value="قالمة">قالمة</option>
+  <option value="قسنطينة">قسنطينة</option>
+  <option value="المدية">المدية</option>
+  <option value="مستغانم">مستغانم</option>
+  <option value="المسيلة">المسيلة</option>
+  <option value="معسكر">معسكر</option>
+  <option value="ورقلة">ورقلة</option>
+  <option value="وهران">وهران</option>
+  <option value="البيض">البيض</option>
+  <option value="إليزي">إليزي</option>
+  <option value="برج بوعريريج">برج بوعريريج</option>
+  <option value="بومرداس">بومرداس</option>
+  <option value="الطارف">الطارف</option>
+  <option value="تندوف">تندوف</option>
+  <option value="تيسمسيلت">تيسمسيلت</option>
+  <option value="الوادي">الوادي</option>
+  <option value="خنشلة">خنشلة</option>
+  <option value="سوق أهراس">سوق أهراس</option>
+  <option value="تيبازة">تيبازة</option>
+  <option value="ميلة">ميلة</option>
+  <option value="عين الدفلى">عين الدفلى</option>
+  <option value="النعامة">النعامة</option>
+  <option value="عين تموشنت">عين تموشنت</option>
+  <option value="غرداية">غرداية</option>
+  <option value="غليزان">غليزان</option>
+</select>
+
+   
+    <input type="text" name="product" id="selectedProduct" placeholder="Selected Product" readonly required>
+    <input type="number" name="quantity" placeholder="Quantity" min="1" value="1" required>
+
+    <textarea name="notes" placeholder="Additional Notes"></textarea>
+    <button type="submit">Send Order</button>
+  </form>
+</section>
+
+<script>
+function selectProduct(productName){
+  document.getElementById('selectedProduct').value = productName;
+  window.scrollTo({top: document.getElementById('order').offsetTop, behavior:'smooth'});
+}
+</script>
+
+</body>
+</html>
